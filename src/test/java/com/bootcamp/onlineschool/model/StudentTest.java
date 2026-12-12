@@ -39,9 +39,23 @@ public class StudentTest {
     @DisplayName("Should validate email format")
     public void testEmailValidation() {
         assertTrue(student.isValidEmail());
+
+        Student validStudent = new Student("STU002", "Jane Doe", "john.doe@school.edu");
+        assertTrue(validStudent.isValidEmail());
         
-        Student invalidStudent = new Student("STU002", "Jane Doe", "invalid-email");
-        assertFalse(invalidStudent.isValidEmail());
+        Student invalidStudent1 = new Student("STU002", "Jane Doe", "invalid-email");
+        assertFalse(invalidStudent1.isValidEmail());
+
+        Student inValStudent2 = new Student("STU002", "Jane Doe", "student@gmail.com");
+        assertFalse(inValStudent2.isValidEmail());
+
+        Student inValStudent3 = new Student("STU002", "Jane Doe", "student@school.com");
+        assertFalse(inValStudent3.isValidEmail());
+        
+        Student inValidStudent4 = new Student("STU002", "Jane Doe", "john.doe@school.edu3");
+        assertFalse(inValidStudent4.isValidEmail());
+
+
     }
 
     @Test
