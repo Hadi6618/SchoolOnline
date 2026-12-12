@@ -32,6 +32,7 @@ public class StudentTest {
         assertEquals("John Doe", student.getName());
         assertEquals("john@school.edu", student.getEmail());
         assertEquals(0.0, student.getGpa());
+        assertEquals(18, student.getAge());
     }
     
     @Test
@@ -42,6 +43,11 @@ public class StudentTest {
         Student invalidStudent = new Student("STU002", "Jane Doe", "invalid-email");
         assertFalse(invalidStudent.isValidEmail());
     }
+
+    @Test
+    @DisplayName("Should accept ages from 16 through 100")
+    public void testValidAges() {assertTrue(student.isValidAge());}
+    
     
     @Test
     @DisplayName("Should set and get GPA correctly")
@@ -55,6 +61,19 @@ public class StudentTest {
         student.setGpa(0.0);
         assertEquals(0.0, student.getGpa());
     }
+
+    @Test
+    @DisplayName("Should set and get valid ages")
+    public void testAgeSetterGetter() {
+        student.setAge(16);
+        assertEquals(16, student.getAge());
+
+        student.setAge(50);
+        assertEquals(50, student.getAge());
+
+        student.setAge(100);
+        assertEquals(100, student.getAge());
+}
     
     @Test
     @DisplayName("Should throw exception for invalid GPA")
@@ -62,6 +81,15 @@ public class StudentTest {
         assertThrows(IllegalArgumentException.class, () -> student.setGpa(4.5));
         assertThrows(IllegalArgumentException.class, () -> student.setGpa(-1.0));
     }
+
+    @Test
+    @DisplayName("Should reject ages outside 16 through 100")
+    public void testInvalidAges() {
+        assertThrows(IllegalArgumentException.class, () -> student.setAge(15));
+        assertThrows(IllegalArgumentException.class, () -> student.setAge(101));
+        assertThrows(IllegalArgumentException.class, () -> student.setAge(-5));
+
+        }
     
     @Test
     @DisplayName("Should update student information")
@@ -77,12 +105,14 @@ public class StudentTest {
     @DisplayName("Should generate correct toString representation")
     public void testToString() {
         student.setGpa(3.8);
+        student.setAge(23);
         String result = student.toString();
         
         assertTrue(result.contains("STU001"));
         assertTrue(result.contains("John Doe"));
         assertTrue(result.contains("john@school.edu"));
         assertTrue(result.contains("3.80"));
+        assertTrue(result.contains("23"));
     }
     
     @Test
