@@ -69,6 +69,32 @@ public class StudentRegistryTest {
         Student notFound = registry.findStudentById("STU999");
         assertNull(notFound);
     }
+
+    @Test
+    @DisplayName("Should find student by Email")
+    public void  testFindStudentByEmail() {
+        registry.addStudent(student1);
+        registry.addStudent(student2);
+
+        Student found = registry.findStudentByEmail("bob@school.edu");
+        assertNotNull(found);
+        assertEquals("bob@school.edu", found.getEmail());
+        assertSame(student2, found);
+
+        Student nullResult = registry.findStudentByEmail(null);
+        assertNull(nullResult);
+
+        Student upperFound = registry.findStudentByEmail("BOB@school.edu");
+        assertNotNull(upperFound);
+        assertEquals("BoB@school.edu".toLowerCase(), upperFound.getEmail());
+        assertSame(student2, upperFound);
+
+        Student notFound = registry.findStudentByEmail("student@gmail.com");
+        assertNull(notFound);
+
+        Student empty = registry.findStudentByEmail("");
+        assertNull(empty);
+    }
     
     @Test
     @DisplayName("Should find students by name")

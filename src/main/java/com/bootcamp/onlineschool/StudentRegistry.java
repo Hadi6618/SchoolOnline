@@ -1,7 +1,9 @@
 package com.bootcamp.onlineschool;
 
 import com.bootcamp.onlineschool.model.Student;
+
 import java.util.*;
+import java.util.stream.Collector;
 import java.util.stream.Collectors;
 
 /**
@@ -54,6 +56,13 @@ public class StudentRegistry {
         return studentMap.get(studentId);
     }
     
+    public Student findStudentByEmail(String email) {
+        if(email == null || email.isEmpty()) {return null;}
+        return students.stream()
+            .filter(s -> s.getEmail() != null
+            && s.getEmail().equalsIgnoreCase(email))
+            .findFirst().orElse(null);
+    }
     /**
      * Find students by name (partial match)
      */
