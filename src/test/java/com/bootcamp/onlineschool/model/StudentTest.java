@@ -3,6 +3,7 @@ package com.bootcamp.onlineschool.model;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.DisplayName;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -54,8 +55,6 @@ public class StudentTest {
         
         Student inValidStudent4 = new Student("STU002", "Jane Doe", "john.doe@school.edu3");
         assertFalse(inValidStudent4.isValidEmail());
-
-
     }
 
     @Test
@@ -139,4 +138,60 @@ public class StudentTest {
         assertNotEquals(student, student3);
         assertEquals(student.hashCode(), student2.hashCode());
     }
+
+    @Test
+    @DisplayName("Should enroll a student in a course")
+    public void testEnrollInCourse() {
+        Course firstCourse = new Course("cs101", "programming", 5);
+        Course expectedCourse = new Course("cs102", "math", 3);
+        student.enrollInCourse(firstCourse);
+        student.enrollInCourse(expectedCourse);
+        List<Course> expectedCourses = List.of(firstCourse, expectedCourse);
+
+        assertEquals(2, student.getEnrolledCourses().size());
+        assertEquals(expectedCourses, student.getEnrolledCourses());
+    }
+
+    @Test
+    @DisplayName("Should prevent duplicate course enrollment")
+    public void testPreventDuplicateCourseEnrollment() {
+        Course firstCourse = new Course("cs101", "programming", 5);
+        Course duplicateCourse = new Course("cs101", "different title", 1);
+        student.enrollInCourse(firstCourse);
+        student.enrollInCourse(duplicateCourse);
+
+        assertEquals(1, student.getEnrolledCourses().size());
+        assertEquals(List.of(firstCourse), student.getEnrolledCourses());
+    }
+
+    @Test
+    @DisplayName("Should drop an enrolled course")
+    public void testDropCourse() {
+        student.enrollInCourse(new Course("cs101", "programming", 5));
+
+        assertTrue(student.dropCourse("cs101"));
+        assertFalse(student.dropCourse("cs101"));
+    }
+
+    @Test
+    @DisplayName("Should return false when dropping a course that is not enrolled")
+    public void testDropNonexistentCourse() {
+        assertFalse(student.dropCourse("cs105"));
+    }
+
+    @Test
+    @DisplayName("Should calculate total credits for enrolled courses")
+    public void testGetTotalCredits() {
+        student.enrollInCourse(new Course("cs101", "programming", 5));
+        student.enrollInCourse(new Course("cs201", "Math", 6));
+
+        assertEquals(11, student.getTotalCredits());
+    }
+
+    @Test
+    @DisplayName("Should return zero total credits when no courses are enrolled")
+    public void testGetTotalCreditsWithNoCourses() {
+        assertEquals(0, student.getTotalCredits());
+    }
+
 }

@@ -1,5 +1,7 @@
 package com.bootcamp.onlineschool.model;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 
 /**
@@ -15,6 +17,7 @@ public class Student {
     private String email;
     private double gpa;
     private int age;
+    private List <Course> enrolledCourses;
     
     // Constructor with required fields
     public Student(String studentId, String name, String email) {this(studentId, name, email, 0.0, 18);}
@@ -28,6 +31,7 @@ public class Student {
         this.studentId = studentId;
         this.name = name;
         this.email = email;
+        this.enrolledCourses = new  <Course> ArrayList();
         setGpa(gpa);
         setAge(age);
     }
@@ -59,6 +63,10 @@ public class Student {
     
     public double getGpa() {
         return gpa;
+    }
+
+    public List getEnrolledCourses() {
+        return List.copyOf(enrolledCourses);
     }
     
     public void setGpa(double gpa) {
@@ -102,5 +110,23 @@ public class Student {
     @Override
     public int hashCode() {
         return Objects.hash(studentId);
+    }
+
+    public void enrollInCourse(Course course) {
+        if(course != null && !enrolledCourses.contains(course)){
+            enrolledCourses.add(course);
+        }
+    }
+
+    public boolean dropCourse(String courseId){
+        return enrolledCourses.removeIf(
+            course -> course.getCourseId().equals(courseId)
+        );
+    }
+
+    public int getTotalCredits() {
+        return enrolledCourses.stream()
+                .mapToInt(Course::getCredits)
+                .sum();
     }
 }
