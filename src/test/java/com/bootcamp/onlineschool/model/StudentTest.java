@@ -1,8 +1,12 @@
 package com.bootcamp.onlineschool.model;
 
+import java.util.HashMap;
+import java.util.Map;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.DisplayName;
+
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -55,6 +59,13 @@ public class StudentTest {
         
         Student inValidStudent4 = new Student("STU002", "Jane Doe", "john.doe@school.edu3");
         assertFalse(inValidStudent4.isValidEmail());
+
+        Student inValidStudent5 = new Student("STU002", "Jane Doe", "");
+        assertFalse(inValidStudent5.isValidEmail());
+
+        Student inValidStudent6 = new Student("STU002", "Jane Doe", null);
+        assertFalse(inValidStudent6.isValidEmail());
+        
     }
 
     @Test
@@ -194,4 +205,44 @@ public class StudentTest {
         assertEquals(0, student.getTotalCredits());
     }
 
+    @Test
+    @DisplayName("Should calculate a 4.0 GPA when all grades are A")
+    public void testCalculateGpaWithAllAGrades() {
+        Map <Course, String> grades = new HashMap<>();
+        grades.put(new Course("cs101", "programming", 5), "A");
+        grades.put(new Course("math101", "Math", 3), "A");
+        student.calculateGpa(grades);
+        assertEquals(4, student.getGpa());
+    }
+
+    @Test
+    @DisplayName("Should calculate a weighted GPA for mixed grades")
+    public void testCalculateWeightedGpaWithMixedGrades() {
+        Map <Course, String> grades = new HashMap<>();
+        grades.put(new Course("cs101", "programming", 5), "A");
+        grades.put(new Course("math101", "Math", 4), "B");
+        grades.put(new Course("algorithms317", "Algorithms", 6), "C");
+        student.calculateGpa(grades);
+        assertEquals(44.0 / 15, student.getGpa(), 0.001);
+
+        grades.put(new Course("lo206", "logic", 2), "C");
+        student.calculateGpa(grades);
+        assertEquals(48.0 / 17.0, student.getGpa(), 0.01);
+    }
+
+    @Test
+    @DisplayName("Should reject an invalid grade")
+    public void testCalculateGpaWithInvalidGrade() {
+        Map <Course, String> grades = new HashMap<>();
+        grades.put(new Course("Invalid101", "Invalid Course", 2), "X");
+        assertThrows(IllegalArgumentException.class,() -> student.calculateGpa(grades));
+    }
+
+    @Test
+    @DisplayName("Should handle an empty grade map")
+    public void testCalculateGpaWithEmptyGradeMap() {
+        Map <Course, String> grades = new HashMap<>();
+        assertThrows(IllegalArgumentException.class,() -> student.calculateGpa(grades));
+
+    }
 }

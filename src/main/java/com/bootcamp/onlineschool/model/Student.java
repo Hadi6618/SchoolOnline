@@ -1,8 +1,10 @@
 package com.bootcamp.onlineschool.model;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Objects;
+import java.util.Map;
 
 /**
  * Student class demonstrating:
@@ -129,4 +131,39 @@ public class Student {
                 .mapToInt(Course::getCredits)
                 .sum();
     }
+
+    public void calculateGpa(Map<Course, String> grades) {
+        if(grades == null || grades.isEmpty()) {
+            throw new IllegalArgumentException("There is no grades yet");
+        }
+
+        double totalCredits = grades.keySet()
+        .stream()
+        .mapToInt(Course::getCredits)
+        .sum();
+
+        double weightedPoints = grades
+        .entrySet()
+        .stream()
+        .mapToDouble(entry -> gradePoints(entry.getValue()) * entry.getKey().getCredits())
+        .sum();
+
+        setGpa(weightedPoints / totalCredits);        
+    }
+
+    public Double gradePoints(String Grade) {
+        Map<String, Double> gradePoints = Map.of(
+            "A", 4.0,
+            "B", 3.0,
+            "C", 2.0,
+            "D", 1.0,
+            "F", 0.0
+        );
+        if(Grade == null || !gradePoints.containsKey(Grade)) {
+            throw new IllegalArgumentException();
+        }
+        return gradePoints.get(Grade);
+    }
+
+
 }

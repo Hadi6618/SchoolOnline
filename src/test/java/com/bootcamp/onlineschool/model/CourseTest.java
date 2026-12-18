@@ -1,5 +1,7 @@
 package com.bootcamp.onlineschool.model;
 
+import java.awt.DisplayMode;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.DisplayName;
@@ -26,11 +28,21 @@ public class CourseTest {
     }
 
     @Test
+    @DisplayName("Should not allowed create courses with negative or zero credits")
+    public void testCoursesNonZeroCredits() {
+        assertThrows(IllegalArgumentException.class, () -> new Course("inv001", "Invalid", 0));
+        assertThrows(IllegalArgumentException.class, () -> new Course("neg000", "Negative", -5));
+    }
+
+    @Test
     @DisplayName("Should update course fields through setters")
     public void testSettersAndGetters() {
         course.setCourseId("math201");
         course.setName("Discrete Mathematics");
         course.setCredits(4);
+
+        assertThrows(IllegalArgumentException.class, () -> course.setCredits(0));
+        assertThrows(IllegalArgumentException.class, () -> course.setCredits(-3));
 
         assertEquals("math201", course.getCourseId());
         assertEquals("Discrete Mathematics", course.getName());

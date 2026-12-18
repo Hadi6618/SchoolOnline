@@ -8,6 +8,9 @@ public class Course {
     private int credits;
 
     public Course(String courseId, String name, int credits){
+        if(credits <= 0) {
+            throw new IllegalArgumentException("Can't be a course with a credit smaller than zero");
+        }
         this.courseId = courseId;
         this.name = name;
         this.credits = credits;
@@ -22,6 +25,9 @@ public class Course {
     }
 
     public void setCredits(int credits) {
+        if(credits <= 0) {
+            throw new IllegalArgumentException("Can't assigned credit smaller than zero");
+        }
         this.credits = credits;
     }
 
