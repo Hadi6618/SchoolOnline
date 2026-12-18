@@ -1,11 +1,14 @@
 package com.bootcamp.onlineschool;
 
 import com.bootcamp.onlineschool.model.Student;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.DisplayName;
 
 import java.util.List;
+
+import javax.lang.model.type.NullType;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -28,9 +31,9 @@ public class StudentRegistryTest {
     @BeforeEach
     public void setUp() {
         registry = new StudentRegistry();
-        student1 = new Student("STU001", "Alice Johnson", "alice@school.edu", 3.8);
-        student2 = new Student("STU002", "Bob Smith", "bob@school.edu", 3.5);
-        student3 = new Student("STU003", "Charlie Brown", "charlie@school.edu", 3.9);
+        student1 = new Student("STU001", "Alice Johnson", "alice@school.edu", 3);
+        student2 = new Student("STU002", "Bob Smith", "bob@school.edu", 3);
+        student3 = new Student("STU003", "Charlie Brown", "charlie@school.edu", 2);
     }
     
     @Test
@@ -194,5 +197,41 @@ public class StudentRegistryTest {
         
         registry.clear();
         assertEquals(0, registry.getStudentCount());
+    }
+
+    @Test
+    @DisplayName("Should find GPA range matches, including boundaries, and return no matches when appropriate")
+    public void testFindStudentsByGpaRange() {
+        registry.addStudent(student1);
+        registry.addStudent(student2);
+        registry.addStudent(student3);
+
+        List<Student> studentsInRange = registry.findStudentsByGpaRange(3.5, 3.9);
+        assertEquals(List.of(student1, student2, student3), studentsInRange);
+
+        List<Student> noMatches = registry.findStudentsByGpaRange(0, 1);
+        assertTrue(noMatches.isEmpty());
+
+        assertThrows(IllegalArgumentException.class, () ->  registry.findStudentsByGpaRange(3.9, 3.5));
+
+    }
+
+    @Test
+    @DisplayName("Should find all students with the requested email domain")
+    public void testFindStudentsByEmailDomain() {
+        registry.addStudent(student1);
+        registry.addStudent(student2);
+        registry.addStudent(student3);
+
+        List<Student> studentsWithDomain = registry.findStudentsByEmailDomain("school.edu");
+        assertEquals(List.of(student1, student2, student3), studentsWithDomain);
+
+        assertEquals(List.of(student1, student2, student3),
+                registry.findStudentsByEmailDomain("SCHOOL.EDU"));
+
+        assertTrue(registry.findStudentsByEmailDomain(null).isEmpty());
+
+        registry.clear();
+        assertTrue(registry.findStudentsByEmailDomain("school.edu").isEmpty());
     }
 }
