@@ -137,4 +137,24 @@ public class StudentRegistry {
         students.clear();
         studentMap.clear();
     }
+
+    public List findStudentsByGpaRange(double min, double max) {
+        if(min > max) {
+            throw new IllegalArgumentException("maximum value should be greater than minimum value");
+        }
+
+        return students.stream()
+        .filter(s -> s.getGpa() >= min && s.getGpa() <= max)
+        .collect(Collectors.toList());
+    }
+
+    public List findStudentsByEmailDomain(String domain) {
+        if(domain == null || domain.equals("")) {
+            throw new IllegalArgumentException("Domain can not be empty");
+        }
+
+        return students.stream()
+        .filter(s -> s.getEmail().toLowerCase().endsWith(domain.toLowerCase()))
+        .collect(Collectors.toList());
+    }
 }

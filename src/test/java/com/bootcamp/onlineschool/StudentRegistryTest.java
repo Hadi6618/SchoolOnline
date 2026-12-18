@@ -31,9 +31,9 @@ public class StudentRegistryTest {
     @BeforeEach
     public void setUp() {
         registry = new StudentRegistry();
-        student1 = new Student("STU001", "Alice Johnson", "alice@school.edu", 3);
-        student2 = new Student("STU002", "Bob Smith", "bob@school.edu", 3);
-        student3 = new Student("STU003", "Charlie Brown", "charlie@school.edu", 2);
+        student1 = new Student("STU001", "Alice Johnson", "alice@school.edu", 3.8);
+        student2 = new Student("STU002", "Bob Smith", "bob@school.edu", 3.5);
+        student3 = new Student("STU003", "Charlie Brown", "charlie@school.edu", 3.9);
     }
     
     @Test
@@ -49,14 +49,16 @@ public class StudentRegistryTest {
     @Test
     @DisplayName("Should throw exception when adding null student")
     public void testAddNullStudent() {
-        assertThrows(IllegalArgumentException.class, () -> registry.addStudent(null));
+        assertThrows(IllegalArgumentException.class,
+        () -> registry.addStudent(null));
     }
     
     @Test
     @DisplayName("Should throw exception when adding student with invalid email")
     public void testAddStudentWithInvalidEmail() {
         Student invalidStudent = new Student("STU004", "Invalid", "invalid-email");
-        assertThrows(IllegalArgumentException.class, () -> registry.addStudent(invalidStudent));
+        assertThrows(IllegalArgumentException.class,
+        () -> registry.addStudent(invalidStudent));
     }
     
     @Test
@@ -212,7 +214,8 @@ public class StudentRegistryTest {
         List<Student> noMatches = registry.findStudentsByGpaRange(0, 1);
         assertTrue(noMatches.isEmpty());
 
-        assertThrows(IllegalArgumentException.class, () ->  registry.findStudentsByGpaRange(3.9, 3.5));
+        assertThrows(IllegalArgumentException.class,
+        () ->  registry.findStudentsByGpaRange(3.9, 3.5));
 
     }
 
@@ -229,8 +232,10 @@ public class StudentRegistryTest {
         assertEquals(List.of(student1, student2, student3),
                 registry.findStudentsByEmailDomain("SCHOOL.EDU"));
 
-        assertTrue(registry.findStudentsByEmailDomain(null).isEmpty());
-
+        assertThrows(IllegalArgumentException.class,
+        () -> registry.findStudentsByEmailDomain(null));
+        assertThrows(IllegalArgumentException.class,
+        () -> registry.findStudentsByEmailDomain(""));
         registry.clear();
         assertTrue(registry.findStudentsByEmailDomain("school.edu").isEmpty());
     }
