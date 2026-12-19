@@ -1,9 +1,7 @@
 package com.bootcamp.onlineschool.model;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Objects;
 import java.util.Map;
 
 /**
@@ -13,10 +11,7 @@ import java.util.Map;
  * - toString() method
  * - equals() and hashCode() methods
  */
-public class Student {
-    private String studentId;
-    private String name;
-    private String email;
+public class Student extends User{
     private double gpa;
     private int age;
     private List <Course> enrolledCourses;
@@ -30,37 +25,10 @@ public class Student {
 
     // Constructor with all fields
     public Student(String studentId, String name, String email, double gpa, int age) {
-        this.studentId = studentId;
-        this.name = name;
-        this.email = email;
+        super(studentId, name, email);
         this.enrolledCourses = new  <Course> ArrayList();
         setGpa(gpa);
         setAge(age);
-    }
-    
-    // Getters and Setters
-    public String getStudentId() {
-        return studentId;
-    }
-    
-    public void setStudentId(String studentId) {
-        this.studentId = studentId;
-    }
-    
-    public String getName() {
-        return name;
-    }
-    
-    public void setName(String name) {
-        this.name = name;
-    }
-    
-    public String getEmail() {
-        return email;
-    }
-    
-    public void setEmail(String email) {
-        this.email = email;
     }
     
     public double getGpa() {
@@ -88,7 +56,7 @@ public class Student {
     
     // Validate email format
     public boolean isValidEmail() {
-        return email != null && email.contains("@") && email.contains(".") && email.endsWith("@school.edu");
+        return this.getEmail() != null && this.getEmail().contains("@") && this.getEmail().contains(".") && this.getEmail().endsWith("@school.edu");
     }
 
     public boolean isValidAge() {
@@ -97,21 +65,7 @@ public class Student {
     
     @Override
     public String toString() {
-        return String.format("Student{id='%s', name='%s', email='%s', gpa=%.2f, age='%d'}", 
-                studentId, name, email, gpa, age);
-    }
-    
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        Student student = (Student) o;
-        return Objects.equals(studentId, student.studentId);
-    }
-    
-    @Override
-    public int hashCode() {
-        return Objects.hash(studentId);
+        return super.toString() + String.format("[gpa=%.2f, age='%d', enrolledCourses='%s']", getGpa(), getAge(), getEnrolledCourses());
     }
 
     public void enrollInCourse(Course course) {
@@ -165,5 +119,8 @@ public class Student {
         return gradePoints.get(Grade);
     }
 
-
+    @Override
+    public String getRole() {
+        return this.getClass().getSimpleName();
+    }
 }

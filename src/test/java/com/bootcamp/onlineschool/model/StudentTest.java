@@ -33,7 +33,7 @@ public class StudentTest {
     @DisplayName("Should create student with valid data")
     public void testStudentCreation() {
         assertNotNull(student);
-        assertEquals("STU001", student.getStudentId());
+        assertEquals("STU001", student.getId());
         assertEquals("John Doe", student.getName());
         assertEquals("john@school.edu", student.getEmail());
         assertEquals(0.0, student.getGpa());
@@ -243,6 +243,11 @@ public class StudentTest {
     public void testCalculateGpaWithEmptyGradeMap() {
         Map <Course, String> grades = new HashMap<>();
         assertThrows(IllegalArgumentException.class,() -> student.calculateGpa(grades));
-
     }
+    @Test
+    @DisplayName("Test the naming Role")
+    public void testStudentRole() {
+        assertEquals("Student", student.getRole());
+    }
+
 }

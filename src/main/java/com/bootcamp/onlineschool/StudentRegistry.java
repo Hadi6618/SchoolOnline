@@ -3,7 +3,6 @@ package com.bootcamp.onlineschool;
 import com.bootcamp.onlineschool.model.Student;
 
 import java.util.*;
-import java.util.stream.Collector;
 import java.util.stream.Collectors;
 
 /**
@@ -34,7 +33,7 @@ public class StudentRegistry {
             throw new IllegalArgumentException("Invalid email format");
         }
         students.add(student);
-        studentMap.put(student.getStudentId(), student);
+        studentMap.put(student.getId(), student);
     }
     
     /**
