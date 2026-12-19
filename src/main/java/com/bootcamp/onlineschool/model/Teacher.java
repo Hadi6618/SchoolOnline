@@ -44,9 +44,10 @@ public class Teacher extends User {
     }
 
     public void assignCourse(Course course) {
-        if(course != null && !coursesTaught.contains(course)) {
-            coursesTaught.add(course);
+        if(course == null || coursesTaught.contains(course)) {
+            throw new IllegalArgumentException("course must not be null or duplicate");
         }
+        coursesTaught.add(course);
     }
 
     public boolean removeCourse(String courseId){
